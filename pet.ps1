@@ -539,6 +539,36 @@ $BoxLayers.leverUp = @(@(0, 16, 'Y'), @(1, 16, 'S'), @(2, 16, 'S'))
 $BoxLayers.leverDown = @(@(2, 16, 'S'), @(3, 16, 'S'), @(4, 16, 'Y'))
 # Reel $i with strip symbol $o on the middle row (the payline); the symbol before it sits above, so counting $o down scrolls the reel downwards.
 foreach ($i in 0..2) { foreach ($o in 0..4) { $BoxLayers["reel$i$o"] = @(@(-2, (18 + 2 * $i), [string]'VZJAY'[($o + 4) % 5]), @(-1, (18 + 2 * $i), [string]'VZJAY'[$o]), @(0, (18 + 2 * $i), [string]'VZJAY'[($o + 1) % 5])) } }
+# Warriors: <name>Gear is worn the whole time, <name>Up is the raised weapon in the 'hold' pose, <name>Hit the strike in the 'stand' pose.
+$BoxLayers.samuraiGear = @(@(-5, 7, 'Q'), @(-5, 16, 'Q'), @(-4, 8, 'Q'), @(-4, 15, 'Q'), @(-3, 9, 'QNNNNQ'), @(-2, 8, 'NNNQQNNN'), @(-1, 6, 'NNNNNNNNNNNN'), @(0, 6, 'N'), @(0, 17, 'N'), @(4, 7, 'CCCCCCCCCC'), @(5, 7, 'CQCQCCQCQC'))
+$BoxLayers.samuraiUp = @(@(1, 19, 'N'), @(0, 19, 'Q'), @(-1, 20, 'S'), @(-2, 20, 'S'), @(-3, 21, 'S'), @(-4, 21, 'S'), @(-5, 22, 'S'), @(-6, 22, 'W'))
+$BoxLayers.samuraiHit = @(@(3, 19, 'NQ'), @(4, 21, 'S'), @(5, 22, 'S'), @(6, 23, 'S'), @(-2, 22, 'W'), @(0, 23, 'W'))
+$BoxLayers.romanGear = @(@(-4, 10, 'RRRR'), @(-3, 9, 'RRRRRR'), @(-2, 9, 'SSSSSS'), @(-1, 7, 'SSSSSSSSSS'), @(0, 7, 'S'), @(0, 16, 'S'), @(1, 7, 'S'), @(1, 16, 'S'), @(2, 7, 'S'), @(2, 16, 'S'), @(4, 7, 'SSSSSSSSSS'), @(5, 7, 'GGGGGGGGGG'),
+    @(0, 1, 'RRRR'), @(1, 1, 'RRRR'), @(2, 1, 'RQQR'), @(3, 1, 'RQQR'), @(4, 1, 'RRRR'), @(5, 1, 'RRRR'), @(6, 1, 'RRRR'))
+$BoxLayers.romanUp = @(@(1, 19, 'M'), @(0, 18, 'QQQ'), @(-1, 19, 'S'), @(-2, 19, 'S'), @(-3, 19, 'S'), @(-4, 19, 'W'))
+$BoxLayers.romanHit = @(@(1, 20, 'Q'), @(2, 19, 'MQSSS'), @(3, 20, 'Q'))
+$BoxLayers.gladiatorGear = @(@(-5, 11, 'CC'), @(-4, 10, 'CCCC'), @(-3, 9, 'QQQQQQ'), @(-2, 8, 'QQQQQQQQ'), @(-1, 6, 'QQQQQQQQQQQQ'), @(0, 7, 'Q'), @(0, 16, 'Q'), @(1, 7, 'Q'), @(1, 16, 'Q'), @(2, 7, 'Q'), @(2, 16, 'Q'), @(3, 7, 'QQ'), @(3, 15, 'QQ'),
+    @(5, 7, 'MMMMQQMMMM'), @(1, 1, 'X.X.'), @(2, 1, '.X.X'), @(3, 1, 'X.X.'), @(4, 1, '.X.X'), @(5, 1, 'X.X.'), @(6, 1, '.X.X'))
+$BoxLayers.gladiatorUp = @(@(-6, 17, 'S.S.S'), @(-5, 17, 'S.S.S'), @(-4, 17, 'SSSSS')) + @(-3..7 | ForEach-Object { , @($_, 19, 'M') })
+$BoxLayers.gladiatorHit = @(@(0, 21, 'SSS'), @(1, 21, 'S'), @(2, 19, 'MMSSS'), @(3, 21, 'S'), @(4, 21, 'SSS'))
+$BoxLayers.vikingGear = @(@(-4, 5, 'W'), @(-4, 18, 'W'), @(-3, 5, 'WW'), @(-3, 17, 'WW'), @(-2, 6, 'WW'), @(-2, 16, 'WW'), @(-3, 10, 'SSSS'), @(-2, 8, 'SSSSSSSS'), @(-1, 7, 'SSSSGGSSSS'), @(0, 11, 'GG'), @(1, 11, 'GG'),
+    @(3, 7, 'Y'), @(3, 16, 'Y'), @(4, 7, 'YYYYYYYYYY'), @(5, 8, 'YYYYYYYY'), @(6, 10, 'YYYY'), @(1, 1, 'MMM'), @(2, 0, 'MBBBM'), @(3, 0, 'MBSBM'), @(4, 0, 'MBBBM'), @(5, 1, 'MMM'))
+$BoxLayers.vikingUp = @(@(1, 19, 'M'), @(0, 19, 'M'), @(-1, 20, 'M'), @(-2, 20, 'MSS'), @(-3, 20, 'MSSS'), @(-4, 20, 'MSS'))
+$BoxLayers.vikingHit = @(@(3, 19, 'M'), @(4, 20, 'M'), @(5, 21, 'MSS'), @(6, 21, 'SSS'), @(7, 22, 'S'))
+$BoxLayers.nativeGear = @(@(-4, 11, 'RR'), @(-3, 7, 'R.R.WW.R.R'), @(-2, 7, 'W.W.WW.W.W'), @(-1, 7, 'W.W.WW.W.W'), @(0, 7, 'RYRYZZYRYR'), @(3, 8, 'RW'), @(3, 14, 'WR'))
+$BoxLayers.nativeUp = @(@(-2, 20, 'M'), @(-1, 21, 'M'), @(0, 22, 'M'), @(1, 22, 'M'), @(2, 22, 'M'), @(3, 21, 'M'), @(4, 20, 'M'), @(-1, 20, 'W'), @(0, 19, 'W'), @(2, 19, 'W'), @(3, 20, 'W'), @(1, 19, 'XXXXS'))
+$BoxLayers.nativeHit = @(@(-2, 20, 'M'), @(-1, 21, 'M'), @(0, 22, 'M'), @(1, 22, 'M'), @(2, 22, 'M'), @(3, 21, 'M'), @(4, 20, 'M'), @(-1, 20, 'W'), @(0, 20, 'W'), @(1, 20, 'W'), @(2, 20, 'W'), @(3, 20, 'W'))
+$BoxLayers.cowboyGear = @(@(-4, 10, 'MMMM'), @(-3, 9, 'MMMMMM'), @(-2, 9, 'NNNNNN'), @(-1, 5, 'MMMMMMMMMMMMMM'), @(-2, 4, 'M'), @(-2, 19, 'M'), @(5, 7, 'RRRRRRRRRR'), @(6, 11, 'RR'))
+$BoxLayers.cowboyUp = @(@(1, 19, 'N'), @(0, 19, 'GG'), @(-1, 20, 'G'), @(-2, 20, 'G'), @(-3, 20, 'G'))
+$BoxLayers.cowboyHit = @(@(2, 19, 'GGGG'), @(3, 19, 'N'), @(1, 23, 'Y'), @(2, 23, 'Q'), @(3, 23, 'Y'))
+$BoxLayers.spartanGear = @(@(-6, 11, 'RR'), @(-5, 11, 'RR'), @(-4, 10, 'RRRR'), @(-3, 9, 'XXXXXX'), @(-2, 8, 'XXXXXXXX'), @(-1, 7, 'XXXXXXXXXX'), @(0, 7, 'XXXXXXXXXX'), @(1, 7, 'X'), @(1, 16, 'X'), @(2, 7, 'X'), @(2, 16, 'X'), @(3, 7, 'XX'), @(3, 15, 'XX'),
+    @(1, 11, 'XX'), @(2, 11, 'XX'), @(5, 7, 'RRRRRRRRRR'), @(1, 1, 'XXX'), @(2, 0, 'XXRXX'), @(3, 0, 'XRXRX'), @(4, 0, 'XRXRX'), @(5, 1, 'XXX'))
+$BoxLayers.spartanUp = @(@(-6, 19, 'S'), @(-5, 19, 'S')) + @(-4..7 | ForEach-Object { , @($_, 19, 'M') })
+$BoxLayers.spartanHit = @(, @(2, 19, 'MMMSW'))
+$BoxLayers.musketeerGear = @(@(-3, 9, 'NNNNNN'), @(-2, 9, 'QQQQQQ'), @(-1, 5, 'NNNNNNNNNNNNNN'), @(-2, 17, 'NN'), @(-6, 14, 'WW'), @(-5, 13, 'WWWW'), @(-4, 14, 'WWWW'), @(-3, 15, 'WWW'),
+    @(4, 9, 'KK..KK'), @(5, 11, 'KK'), @(2, 5, 'UU'), @(3, 4, 'UUU'), @(4, 4, 'UUU'), @(5, 3, 'UUUU'), @(6, 3, 'UUUU'), @(7, 2, 'UUUUU'), @(7, 8, 'N.N..N.N'))
+$BoxLayers.musketeerUp = @(@(2, 19, 'Q'), @(1, 19, 'QQ'), @(0, 19, 'Q'), @(0, 20, 'S'), @(-1, 20, 'S'), @(-2, 21, 'S'), @(-3, 21, 'S'), @(-4, 22, 'S'), @(-5, 22, 'S'), @(-6, 23, 'W'))
+$BoxLayers.musketeerHit = @(@(1, 19, 'QQ'), @(2, 19, 'QQSSS'), @(3, 19, 'QQ'))
 $BoxLayers.gasBig = @(@(2, 2, 'VV'), @(3, 1, 'VVVV.V'), @(4, 0, 'VVFVVVV'), @(5, 0, 'VVVVFVV'), @(6, 1, 'VFVVV'), @(7, 2, 'VVV'))
 $BoxLayers.gasSmall = @(@(4, 2, 'V'), @(5, 1, 'VVV'), @(6, 0, 'VFVV'), @(7, 1, 'VV'))
 $BoxLayers.fingerR = @(@(-6, 20, 'O'), @(-5, 20, 'O'), @(-4, 20, 'O'), @(-3, 18, 'OOOOO'), @(-2, 18, 'ODODO'), @(-1, 18, 'OOOOO'), @(0, 19, 'OOO'), @(1, 19, 'O'), @(-6, 20, 'D'))
@@ -704,6 +734,7 @@ function Start-Activity {
                 'paint', 'party', 'exercise', 'dance', 'rain', 'pizza', 'magic', 'kite', 'think', 'gentleman', 'space', 'guitar', 'artist', 'science',
                 'fish', 'bubbles', 'icecream', 'drums', 'trumpet', 'juggle', 'camera', 'news', 'umbrella', 'cold', 'sunbathe', 'meditate',
                 'jumprope', 'balloon', 'tea', 'chess', 'gum'))
+            $pool.AddRange([string[]]@($AnimCatalog.warrior | ForEach-Object { $_.Substring(4) }))
             if ($now.Month -eq 12) { $pool.AddRange([string[]]@('xmastree', 'cocoa', 'present', 'snowball', 'gingerbread', 'xmastree', 'cocoa', 'present', 'snowball', 'gingerbread')) }
             if ($now.Month -in 12, 1, 2) { $pool.AddRange([string[]]@('cocoa', 'snowball', 'cold')) }
             if ($h -ge 20 -or $h -lt 6) { $pool.AddRange([string[]]@('read', 'tea', 'music', 'meditate')) }
@@ -1000,6 +1031,12 @@ function Step-ActivityBits {
                 if ($script:NaughtyMark -ne "slots$n") { $script:NaughtyMark = "slots$n"; Start-Squash 0.2 0.3; $h = Get-SpritePoint 20 2; Add-Burst 'stars' $h.X $h.Y }
                 Add-Drip 'c2' 20 12
             }
+        }
+        { "act:$_" -in $AnimCatalog.warrior } {
+            $script:ActBitNext = $t + 0.1
+            $sec = Get-ActivitySeconds
+            $k = "hit$([int][Math]::Floor($sec / 2.4))"
+            if (($sec % 2.4) -ge 1.7 -and $script:NaughtyMark -ne $k) { $script:NaughtyMark = $k; Start-Squash 0.15 0.2; Add-Puff 'dust2' 23 9 30 10 0.25 }
         }
         'fart' {
             $script:ActBitNext = $t + 0.15
@@ -1631,6 +1668,12 @@ function Get-BoxLook([string]$Name) {
                 elseif ($n % 3 -eq 2) { $pose = if ($alt) { 'happy' } else { 'stand' }; $eyes = 'happy'; if ($alt) { $layers.Add('slotWin') } }
                 else { $eyes = 'sad' }
             }
+        }
+        { "act:$_" -in $AnimCatalog.warrior } {
+            # The gear stays on, the weapon goes up and strikes once every 2.4 s. The musketeer keeps open eyes: angry ones run into his moustache.
+            $layers.Add("${act}Gear")
+            if (((Get-ActivitySeconds) % 2.4) -lt 1.7) { $pose = 'hold'; if ($eyes -ne 'closed' -and $act -ne 'musketeer') { $eyes = 'angry' }; $layers.Add("${act}Up") }
+            else { $pose = 'stand'; $eyes = if ($act -eq 'musketeer') { 'happy' } else { 'squint' }; $layers.Add("${act}Hit") }
         }
         'fart' {
             $c = (Get-ActivitySeconds) % 9
@@ -5541,6 +5584,7 @@ $AnimCatalog = [ordered]@{
     free = @('act:cook', 'act:read', 'act:news', 'act:detective', 'act:shades', 'act:hat', 'act:game', 'act:ball', 'act:plant', 'act:paint', 'act:artist', 'act:exercise', 'act:jumprope', 'act:dance', 'act:rain', 'act:kite', 'act:gentleman', 'act:space', 'act:guitar', 'act:drums', 'act:trumpet', 'act:fish', 'act:bubbles', 'act:icecream', 'act:juggle', 'act:camera', 'act:umbrella', 'act:cold', 'act:sunbathe', 'act:meditate', 'act:balloon', 'act:tea', 'act:chess', 'act:gum')
     xmas = @('act:xmastree', 'act:cocoa', 'act:present', 'act:snowball', 'act:gingerbread', 'toy:snow', 'toy:gift', 'toy:snowman')
     naughty = @('act:bong', 'act:joint', 'act:weed', 'act:coke', 'act:devil', 'act:toilet', 'act:beer', 'act:fart', 'act:finger', 'act:fightclub', 'act:shrooms', 'act:puke', 'act:slots', 'poopswing', 'pigeon')
+    warrior = @('act:samurai', 'act:roman', 'act:gladiator', 'act:viking', 'act:native', 'act:cowboy', 'act:spartan', 'act:musketeer')
     toys = @('toy:ball', 'toy:cat', 'toy:dog')
     scene = @('scene:idea', 'scene:error', 'scene:stretch', 'scene:dual', 'scene:wok', 'scene:pancake', 'scene:soup', 'scene:pancake-bad', 'scene:relax', 'scene:buzz', 'scene:hot', 'scene:ballad', 'scene:rock', 'scene:snap', 'scene:eureka', 'scene:boom')
     window = @('perch:perch', 'perch:climb', 'spotcorner', 'perch:hang', 'peek')
